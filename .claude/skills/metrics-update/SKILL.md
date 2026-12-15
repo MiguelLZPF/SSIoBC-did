@@ -58,16 +58,16 @@ If none holds, say so and stop. A row per commit destroys the signal these table
 
 ## Step 2 — Measure
 
-Run all three from the repo root, on a clean tree, with the same profile the numbers were
-historically taken under (the default profile, `optimizer_runs = 200`):
+Run all three from the repo root, on a clean tree, with the commands the evidence files in
+`docs/assets/data/` record (`optimizer_runs = 200`):
 
 ```bash
 # Sizes — this is the same command CI runs in the `build` job
 forge build --sizes 2>&1 | tee .temp/reports/sizes-$(git describe --tags --always).txt
 
-# Gas — exclude stress/performance, exactly as the `gas-diff` CI job does,
+# Gas: CI profile, excluding stress/performance, exactly as the `gas-diff` CI job does,
 # so the numbers stay comparable with previous releases
-forge test --gas-report --no-match-path "test/{stress,performance}/*" \
+FOUNDRY_PROFILE=ci forge test --gas-report --no-match-path "test/{stress,performance}/*" \
   > .temp/reports/gasreport-$(git describe --tags --always).txt
 
 # Coverage — CI profile, because the default profile skips fuzz and invariant tests

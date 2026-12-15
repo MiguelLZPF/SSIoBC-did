@@ -36,10 +36,10 @@ forge test
 forge coverage
 
 # Run specific test file
-forge test --match-path test/DidManager.t.sol
+forge test --match-path test/unit/DidManager.unit.t.sol
 
 # Run specific test function
-forge test --match-test testCreateDid
+forge test --match-test test_CreateDid
 
 # Gas report
 forge test --gas-report
@@ -156,7 +156,7 @@ did:method0:method1:method2:id
 
 - **Base Class**: Inherit from `test/helpers/TestBase.sol` (Full variant) or `TestBaseNative.sol` (Native variant): manager deployment, `_setupUser(s)`, `_startPrank` / `_stopPrank`
 - **Pranks**: always use `_startPrank(user)`, which calls `vm.startPrank(user, user)`; a one-arg prank leaves `tx.origin` unchanged and trips `onlyDirectEOA`
-- **Naming**: `ContractName.t.sol` for test files
+- **Naming**: `ContractName.category.t.sol` for test files (for example `test/unit/DidManager.unit.t.sol`); test functions follow `test_Function_Should_Expected_When_Condition`
 - **Helpers**: library functions in `DidTestHelpers.sol` / `DidTestHelpersNative.sol` (`createDefaultDid(vm, didManager)`, `createDefaultVm`, `createVm`, `warpTo`)
 - **Constants**: `Fixtures.sol` (`DEFAULT_RANDOM_*`, `DEFAULT_VM_*`, etc.)
 - **Events**: Test using `vm.recordLogs()` and log analysis
@@ -217,7 +217,7 @@ Install: `pre-commit install`
 
 ### CI/CD Integration
 
-GitHub Actions (`.github/workflows/ci.yml`) — single unified workflow with 7 jobs:
+GitHub Actions (`.github/workflows/ci.yml`): one workflow. Its `changes` job lets the Foundry jobs skip a documentation-only change and its `shell` job checks the shell scripts; the doc lints run in `docs-lint.yml`. The other jobs:
 - **build**: Compile + EIP-170 contract size check (all jobs depend on this)
 - **test**: Unit/fuzz/invariant/integration tests with `FOUNDRY_PROFILE=ci` (fuzz=256, excludes stress/performance)
 - **coverage**: LCOV coverage with `FOUNDRY_PROFILE=ci`, 90% threshold + PR comment (excludes stress/performance)

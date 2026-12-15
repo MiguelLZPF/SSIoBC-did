@@ -36,17 +36,9 @@ checklist that does.
 
 ## Why this exists
 
-Three separate omissions are sitting in the repository right now, and each is the kind a checklist
-catches and memory does not:
-
-- `PROJECT.md` closed with "Version: v1.3.0" while `CHANGELOG.md` documented 1.5.0, uncaught for two releases
-- `git tag` lists `v1.3.1` then jumps straight to `v1.5.0`; the 1.4.0 release has a changelog entry
-  and no tag
-- the compare links at the bottom of `CHANGELOG.md` stopped at `[1.3.0]`, so the three most recent
-  releases had no diff link
-
-None of these is a mistake of understanding. They are all coordination failures across files that
-nothing checks together. Work the steps in order; the order is what makes the check reliable.
+The misses this catches are coordination failures across files that nothing checks together: a
+`PROJECT.md` footer that names an old version, a release with a changelog entry and no tag, a
+compare-link block that stops short of the newest releases. Work the steps in order; the order is what makes the check reliable.
 
 ## The version surface
 
@@ -56,7 +48,7 @@ Every place the version appears. Touch all of them, or the next reader gets a co
 |---|---|---|
 | `CHANGELOG.md` | ToC row, `## [X.Y.Z] — YYYY-MM-DD` section, compare link at the bottom | three separate edits, all required |
 | `CITATION.cff` | `version:` and `date-released:` | this is the citable artifact; the thesis references it |
-| `PROJECT.md` | the `**Last Updated**` / `**Version**` trailer at the end | currently stale |
+| `PROJECT.md` | the `**Last Updated**` / `**Version**` trailer at the end | easy to miss |
 | `README.md` | the badge row: test count, Solidity version, coverage | only if those numbers moved |
 | `CLAUDE.md` | the `**Last Updated**` trailer | only if the architecture summary changed |
 | `docs/analysis/test-catalog.md` | the `**Last Updated**` trailer and the summary counts | see Step 5 |

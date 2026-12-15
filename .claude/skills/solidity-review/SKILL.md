@@ -65,7 +65,7 @@ git diff --stat $(git merge-base HEAD main)..HEAD -- src/ test/ script/
 git diff $(git merge-base HEAD main)..HEAD -- src/
 ```
 
-`src/` is about 4,200 lines across 27 files, so a full sweep is a real cost. For a full
+A sweep of all of `src/` is a real cost. For a full
 audit rather than a diff review, dispatch subagents by area (the two managers, the two
 resolvers, the storage contracts, the types and interfaces) and collect their findings,
 so the reading stays out of the main context.
