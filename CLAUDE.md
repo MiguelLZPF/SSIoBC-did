@@ -123,11 +123,9 @@ did:method0:method1:method2:id
 
 ### File Organization
 
-#### Temporary Files (.temp/ folder)
-- **Always** generate non-code related files in `.temp/` folder
-- **Examples**: Size comparisons, gas reports, analysis outputs, deployment logs
-- **Pattern**: `.temp/analysis/`, `.temp/reports/`, `.temp/logs/`
-- **Git**: Excluded from version control but preserved locally
+#### Temporary Files
+- Raw command output (size comparisons, gas reports, analysis outputs, deployment logs) goes to the session's temporary scratch directory, not `.temp/`.
+- Only trimmed evidence is committed, under `docs/assets/data/`.
 
 #### Documentation System (docs/ folder)
 - **Purpose**: Academic-quality metrics tracking and research validation
@@ -287,51 +285,7 @@ does not enforce it on chain, for these same reasons. ERC-721 `tokenURI` and ERC
 
 ## Security Guidelines
 
-### DID/SSI Project Security Considerations
-
-When developing or reviewing smart contracts for this DID/SSI project, the following security considerations are critical:
-
-#### W3C DID Specification Compliance
-- **Mandatory Compliance**: All DID operations must conform to W3C DID Core v1.0 specification
-- **Document Structure**: Verify that DID documents follow the correct JSON-LD format
-- **Method Support**: Ensure multi-method DID resolution works as specified
-- **Verification Method Format**: VM properties must match W3C requirements
-
-#### Privacy and Data Protection
-- **On-Chain Storage**: Consider privacy implications of storing identity data on-chain
-- **GDPR Considerations**: Blockchain immutability conflicts with "right to be forgotten"
-- **PII Minimization**: Store only necessary data on-chain, use hashes where possible
-- **Controller Privacy**: Protect controller addresses and relationships
-
-#### Gas Cost Optimization
-- **Identity Operations**: Gas costs must be reasonable for real-world adoption
-- **DID Creation**: Should be affordable for individual users
-- **Updates**: Frequent operations (VM updates, service changes) need efficient implementation
-- **Batch Operations**: Consider supporting batch updates to reduce per-operation costs
-
-#### Multi-Method DID Security
-- **Method Validation**: Ensure method bytes are properly validated and immutable
-- **Cross-Method**: Prevent confusion attacks between different method namespaces
-- **Method Collision**: Hash-based indexing must prevent collisions
-
-#### Verification Method Security
-- **Key Management**: Secure storage and validation of cryptographic keys
-- **VM Types**: Support standard key types (EcdsaSecp256k1, Ed25519, etc.)
-- **VM Updates**: Ensure proper authentication for VM additions/removals
-- **VM Revocation**: Implement secure verification method deactivation
-
-#### Controller Delegation Security
-- **Authorization**: Verify controller permissions before state changes
-- **Delegation Chain**: Prevent circular or malicious delegation patterns
-- **Controller Updates**: Secure mechanism for controller changes
-- **Attack Surfaces**: Protect against controller impersonation
-
-#### Common Attack Vectors
-- **Reentrancy**: Protect external calls and state changes
-- **Front-running**: Consider MEV implications for DID operations
-- **Signature Replay**: Prevent signature reuse across different contexts
-- **DoS**: Protect against resource exhaustion attacks
-- **Access Control**: Ensure only authorized parties can modify DIDs
+Read [docs/analysis/threat-model.md](docs/analysis/threat-model.md) and use the `solidity-review` skill for any change under `src/`. Format and encoding checks stay off chain (see "Validation Scope and Trust Boundary" above). Identity is `msg.sender`, never `tx.origin`.
 
 ## File References
 

@@ -63,21 +63,22 @@ Run all three from the repo root, on a clean tree, with the commands the evidenc
 
 ```bash
 # Sizes — this is the same command CI runs in the `build` job
-forge build --sizes 2>&1 | tee .temp/reports/sizes-$(git describe --tags --always).txt
+forge build --sizes 2>&1 | tee "$SCRATCH"/sizes-$(git describe --tags --always).txt
 
 # Gas: CI profile, excluding stress/performance, exactly as the `gas-diff` CI job does,
 # so the numbers stay comparable with previous releases
 FOUNDRY_PROFILE=ci forge test --gas-report --no-match-path "test/{stress,performance}/*" \
-  > .temp/reports/gasreport-$(git describe --tags --always).txt
+  > "$SCRATCH"/gasreport-$(git describe --tags --always).txt
 
 # Coverage — CI profile, because the default profile skips fuzz and invariant tests
 FOUNDRY_PROFILE=ci forge coverage --report summary \
   --no-match-path "test/{stress,performance}/*" \
-  | tee .temp/reports/coverage-$(git describe --tags --always).txt
+  | tee "$SCRATCH"/coverage-$(git describe --tags --always).txt
 ```
 
-Non-code output belongs in `.temp/`, per the repo's file-organization rule. Create
-`.temp/reports/` if it is not there.
+Raw output belongs in the session's temporary scratch directory, not `.temp/`: set
+`SCRATCH` to that directory before running the commands above. Only the trimmed evidence in
+Step 6 is committed, under `docs/assets/data/`.
 
 Read the previous release's numbers before writing anything: without them there is no delta, and
 the delta table is the part a reader actually uses.
