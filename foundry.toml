@@ -34,7 +34,16 @@ remappings = [
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
   # ERC-1056 registry (gas comparison, test/performance only)
   "@ethr-did-registry/=lib/ethr-did-registry/contracts/",
+  # Bare-name imports used by tests and scripts
+  "forge-std/=lib/forge-std/src/",
 ]
+
+# Do not let Foundry add remappings of its own. Its generated context remapping for
+# OpenZeppelin ("<checkout directory>/lib/openzeppelin-contracts/:forge-std/=...") is written
+# into every contract's metadata with the absolute path of the checkout, so the metadata hash at
+# the end of the bytecode changed with the directory the repository was built in. With every
+# remapping listed above, the same source gives the same bytecode in any directory.
+auto_detect_remappings = false
 
 # Configures permissions for cheatcodes that touch the filesystem like `vm.writeFile`
 # `access` restricts how the `path` can be accessed via cheatcodes

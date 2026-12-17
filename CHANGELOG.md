@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Table of Contents
 
+- [Unreleased](#unreleased)
 - [1.8.0 — 2026-11-17](#180--2026-11-17)
 - [1.7.0 — 2026-10-27](#170--2026-10-27)
 - [1.6.0 — 2026-09-07](#160--2026-09-07)
@@ -24,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [1.0.1 — 2026-02-03](#101--2026-02-03)
 - [0.8.0 — 2024-07-06](#080--2024-07-06)
 - [0.6.0 — 2024-04-21](#060--2024-04-21)
+
+## [Unreleased]
+
+### Changed
+
+- **Build: reproducible across checkout directories.** `foundry.toml` now lists every remapping explicitly (adds `forge-std/=lib/forge-std/src/`) and sets `auto_detect_remappings = false`. Foundry's generated context remapping for OpenZeppelin carried the absolute path of the checkout into each contract's metadata, so two builds of the same source in different directories differed in the metadata hash at the end of the bytecode. Now they are byte-identical. The executable code, the bytecode length and the metadata hash are unchanged; nothing under `src/` changed. Bytecode hashes of the next release differ from a build of the same source made before this change only in the metadata tail (the last 53 bytes). The released v1.8.0 bytecode is not affected.
 
 ## [1.8.0] — 2026-11-17
 

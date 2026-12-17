@@ -46,6 +46,8 @@ forge build --force
 
 Verify build output matches expected bytecode hashes.
 
+The build does not depend on the directory the repository is checked out in: `foundry.toml` lists every remapping explicitly, so the metadata hash at the end of the bytecode is the same in any directory. Initialise the submodules recursively (`git submodule update --init --recursive`) before building. A build made before this change (releases up to v1.8.0) differs from a build of the same source made now only in the last 53 bytes of the creation bytecode (the metadata tail); the executable code is identical.
+
 ### 2. Dry Run (No Broadcast)
 
 ```bash
