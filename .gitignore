@@ -49,3 +49,6 @@ Thumbs.db
 .temp/
 # Byte cache from scripts/ci/ lints.
 __pycache__/
+
+# Secret scanner cache.
+.cache_ggshield
